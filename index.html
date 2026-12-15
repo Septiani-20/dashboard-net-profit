@@ -102,6 +102,16 @@ table.fokus td:first-child{white-space:normal;max-width:150px;line-height:1.35}
 .count{font-size:13px;color:var(--muted);margin-top:10px}
 .notes{font-size:13px;color:var(--muted);line-height:1.65}
 .notes li{margin-bottom:4px}
+
+.np-note{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;
+  padding:12px 16px;margin-top:14px;font-size:13.5px;line-height:1.65}
+.np-note p{margin:0 0 6px}.np-note p:last-child{margin-bottom:0}
+table.np{font-size:12.5px} table.np th,table.np td{padding:7px 6px}
+tr.np-area td{font-weight:700;background:var(--teal-soft)}
+tr.np-period td{font-weight:700}
+.sw.line-sep{background:var(--teal)} .sw.line-oki{background:var(--amber)}
+.sw.line-roga{background:var(--red)} .sw.line-area{background:var(--ink)}
+.legend .sw[class*="line-"]{height:4px;border-radius:2px;width:20px}
 @media (max-width:760px){
   .kpis{grid-template-columns:1fr 1fr}
   .kpi .val{font-size:17px}
@@ -134,6 +144,39 @@ table.fokus td:first-child{white-space:normal;max-width:150px;line-height:1.35}
   <section class="kpis" id="kpis" aria-label="Ringkasan November dan YTD"></section>
 
   <div class="insight" id="insight"></div>
+
+  <section class="card" id="np-section">
+    <h2>Rekap dan Pergerakan Net Profit per AC dan per Area</h2>
+    <p class="sub">Net Profit total 45 toko project (Septiani 15 · Oki 16 · Roga 14; Jan–Apr aktif 44 toko, W925 mulai Mei) ·
+    Januari–November 2026 · rupiah penuh. Actual = kolom Net Profit REG STORE (Laba Rugi Santoso);
+    target = budget Nett Profit per toko untuk 45 toko project yang sama.
+    Naik/positif <span class="pos"><strong>hijau</strong></span>, turun/negatif <span class="neg"><strong>merah</strong></span>.</p>
+    <div id="np-summary"></div>
+    <h2 style="margin-top:22px">Grafik garis Net Profit Jan–Nov 2026</h2>
+    <p class="sub">Per AC dan Area Project · zona abu Jan–Sep = History, zona kuning Okt–Nov = After Project · garis putus-putus = Rp0.</p>
+    <div class="legend">
+      <span><i class="sw line-sep"></i>Septiani (15 toko)</span>
+      <span><i class="sw line-oki"></i>Oki (16 toko)</span>
+      <span><i class="sw line-roga"></i>Roga (14 toko)</span>
+      <span><i class="sw line-area"></i>Area Project (45 toko)</span>
+    </div>
+    <div id="np-chart"></div>
+    <h2 style="margin-top:22px" id="np-monthly-title">Pergerakan Net Profit per bulan</h2>
+    <p class="sub">Mengikuti tombol cakupan di atas (Area Project / Septiani / Oki / Roga).
+    Delta = vs bulan lalu. ACV &ldquo;-&rdquo; bila target nol/negatif; delta % &ldquo;-&rdquo; bila Net Profit bulan lalu nol/negatif.</p>
+    <div id="np-monthly"></div>
+    <div class="np-note">
+      <p><strong>Catatan basis — jangan dicampur:</strong> History IKT terkunci deck, Net Profit YTD Sep
+      Rp849.230.532, <strong>tidak diubah</strong>. Basis REG STORE di bagian ini: Jan–Sep Area Project
+      Rp1.097.260.745, yaitu Rp248.030.213 lebih tinggi dari IKT karena beda basis.</p>
+      <p>Net Profit diambil persis dari kolom Net Profit REG STORE. Target sebanding hanya untuk 45 toko project;
+      analisa AUL lebih luas (Septiani 16 toko termasuk W955, Roga 16 termasuk W101 &amp; W962), jadi angka Nov
+      Septiani di sini (15 toko: target Rp130.665.877, actual Rp83.155.423) berbeda dari analisa 16 toko
+      (target Rp112.428.198, actual Rp52.538.330).</p>
+      <p>Delta % dan ACV bisa ekstrem bila pembandingnya positif tetapi kecil (mis. Area Okt delta +5.269,31%
+      karena Sep hanya Rp3.262.727). <strong>Delta dan GAP rupiah adalah acuan utama</strong>, persen hanya pelengkap.</p>
+    </div>
+  </section>
 
   <section class="card">
     <h2>Pergerakan per bulan — target, actual, ACV</h2>
@@ -450,7 +493,104 @@ function renderBeforeAfter(){
     ". Per AC semuanya naik: Septiani "+pct(bS.acv)+" → "+pct(aS.acv)+", Oki "+pct(bO.acv)+" → "+pct(aO.acv)+
     ", Roga "+pct(bR.acv)+" → "+pct(aR.acv)+" — Roga satu-satunya yang masih di bawah 100% (W785 dark store tanpa feebase).";
 }
-function render(){ renderKpis(); renderInsight(); renderChart(); renderFeeTable(); renderFokus(); }
+
+var NP = {"order":["SEPTIANI","OKI","ROGA","AREA PROJECT"],"summary":{"SEPTIANI":[1761983368,195775929.777778,167348104,83155423,250503527,125251763.5,2012486895,-112620506.777778,-0.575252059359961],"OKI":[-319100576,-35455619.5555556,-29146439,-136365299,-165511738,-82755869,-484612314,-100909679.444444,"-"],"ROGA":[-345622047,-38402449.6666667,36984238,-65730192,-28745954,-14372977,-374368001,-27327742.3333333,"-"],"AREA PROJECT":[1097260745,121917860.555556,175185903,-118940068,56245835,28122917.5,1153506580,-240857928.555556,-1.97557541986066]},"target":{"SEPTIANI":[1593389493,168593875,1.10580832605001,289272174,-38768647,0.865978650957282,1882661667,129825228,1.06895834247631],"OKI":[189293748,-508394324,-1.68574281703165,-35503543,-130008195,null,153790205,-638402519,-3.15112600311574],"ROGA":[-51945180,-293676867,null,-30625398,1879444,null,-82570578,-291797423,null],"AREA PROJECT":[1730738061,-633477316,0.633984292438808,223143233,-166897398,0.252061576072979,1953881294,-800374714,0.590366765648558]},"monthly":{"SEPTIANI":[["Jan 2026",154476071,0.0282226478329393,null,null,121892791,32583280,1.26731096837384],["Feb 2026",85893530,0.016145353348046,-68582541,-0.443968703735351,85929940,-36410,0.999576282725206],["Mar 2026",498155258,0.0726130674577897,412261728,4.7996831426069,493626323,4528935,1.00917482473883],["Apr 2026",115845122,0.0213128958557729,-382310136,-0.767451773037393,139683622,-23838500,0.829339333712295],["Mei 2026",245865333,0.0414314914603712,130020211,1.12236241591597,189763355,56101978,1.29564179027084],["Jun 2026",151605010,0.0283819267672671,-94260323,-0.383381918263361,171160527,-19555517,0.885747506491377],["Jul 2026",194342248,0.036057655355524,42737238,0.281898586332998,154887765,39454483,1.25472950042245],["Agu 2026",185377327,0.0343431710843221,-8964921,-0.0461295528494659,132904205,52473122,1.39481912554987],["Sep 2026",130423469,0.0251936194541548,-54953858,-0.296443253818198,103540965,26882504,1.25963157673873],["Okt 2026",167348104,0.0303399829040644,36924635,0.283113424931214,158606297,8741807,1.05511639301433],["Nov 2026",83155423,0.0161649229445341,-84192681,-0.503099102933368,130665877,-47510454,0.63639738935055]],"OKI":[["Jan 2026",-31001161,-0.0069494737290923,null,null,21043771,-52044932,-1.4731751737842],["Feb 2026",-91184515,-0.0208796569195715,-60183354,null,-37123211,-54061304,null],["Mar 2026",167133959,0.0315661946543026,258318474,null,200162737,-33028778,0.834990375856022],["Apr 2026",-89934431,-0.0205925733972444,-257068390,-1.53809789188324,-4923660,-85010771,null],["Mei 2026",8917960,0.00185616217235841,98852391,null,-9889833,18807793,null],["Jun 2026",-104613729,-0.0231809792596482,-113531689,-12.7306793257651,4783142,-109396871,-21.8713408466652],["Jul 2026",-34019273,-0.00756288001966643,70594456,null,38366971,-72386244,-0.886681229018574],["Agu 2026",-54072602,-0.0118425480921428,-20053329,null,17271059,-71343661,-3.13082145107605],["Sep 2026",-90326784,-0.0203007355143502,-36254182,null,-40397228,-49929556,null],["Okt 2026",-29146439,-0.00608935236373072,61180345,null,-1366650,-27779789,null],["Nov 2026",-136365299,-0.031027770402958,-107218860,null,-34136893,-102228406,null]],"ROGA":[["Jan 2026",-116922923,-0.0279722309533245,null,null,-30045086,-86877837,null],["Feb 2026",-171644420,-0.0405393144338451,-54721497,null,-48984116,-122660304,null],["Mar 2026",94234080,0.0184324278020016,265878500,null,161788907,-67554827,0.582450810425464],["Apr 2026",-49674861,-0.0109078267494676,-143908941,-1.52714326918669,-74961495,25286634,null],["Mei 2026",31293674,0.00654014206825416,80968535,null,40772837,-9479163,0.767512792891993],["Jun 2026",-63066609,-0.0144243839431033,-94360283,-3.01531494831831,-10924885,-52141724,null],["Jul 2026",-76439459,-0.0171350963943654,-13372850,null,-23325927,-53113532,null],["Agu 2026",43432429,0.00898203468607658,119871888,null,-4290591,47723020,null],["Sep 2026",-36833958,-0.00776033449952721,-80266387,-1.8480750178628,-61974824,25140866,null],["Okt 2026",36984238,0.00709203564410092,73818196,null,-2146669,39130907,null],["Nov 2026",-65730192,-0.0135451694016346,-102714430,-2.77724878365751,-28478729,-37251463,null]],"AREA PROJECT":[["Jan 2026",6551987,0.000464206514484095,null,null,112891476,-106339489,0.0580379248473995],["Feb 2026",-176935405,-0.0127097943880688,-183487392,-28.0048467739634,-177387,-176758018,null],["Mar 2026",759523297,0.0439856395136269,936458702,null,855577967,-96054670,0.887731248694019],["Apr 2026",-23764170,-0.0016552521781061,-783287467,-1.03128827001603,59798467,-83562637,-0.397404334796743],["Mei 2026",286076967,0.0184284730438265,309841137,null,220646359,65430608,1.29654061955312],["Jun 2026",-16075328,-0.00112993770336873,-302152295,-1.05619231834208,165018784,-181094112,-0.0974151403272975],["Jul 2026",83883516,0.00584597216806954,99958844,null,169928809,-86045293,0.493639168623844],["Agu 2026",174737154,0.0118071781016411,90853638,1.08309286892552,145884673,28852481,1.19777595827356],["Sep 2026",3262727,0.000227008337900705,-171474427,-0.981327800497426,1168913,2093814,2.79124879268175],["Okt 2026",175185903,0.0112898477651791,171923176,52.6930926185366,155092978,20092925,1.12955406014578],["Nov 2026",-118940068,-0.00826443339004114,-294125971,-1.67893629546208,68050255,-186990323,-1.74782692585061]]}};
+var NP_LABEL = {"SEPTIANI":"Septiani (15 toko)","OKI":"Oki (16 toko)","ROGA":"Roga (14 toko)","AREA PROJECT":"Area Project (45 toko)"};
+function rpFull(n){ if(n===null||n===undefined) return "-";
+  var v=Math.round(n); return (v<0?"-Rp":"Rp")+Math.abs(v).toLocaleString("id-ID"); }
+function pctDash(x){ return (x===null||x===undefined) ? "-" : pct(x); }
+function clsSign(n){ return (n===null||n===undefined) ? "" : (n<0?"neg":"pos"); }
+function renderNPSummary(){
+  var periods=[
+    {name:"History Jan–Sep 2026", tot:function(s){return NP.summary[s][0]},
+     avg:function(s){return NP.summary[s][1]},
+     tgt:function(s){return NP.target[s][0]}, gap:function(s){return NP.target[s][1]},
+     acv:function(s){return NP.target[s][2]}},
+    {name:"Oktober 2026 · After", tot:function(s){return NP.summary[s][2]},
+     avg:function(s){return NP.summary[s][2]},
+     tgt:function(s){return NP.monthly[s][9][5]}, gap:function(s){return NP.monthly[s][9][6]},
+     acv:function(s){return NP.monthly[s][9][7]}},
+    {name:"November 2026 · After", tot:function(s){return NP.summary[s][3]},
+     avg:function(s){return NP.summary[s][3]},
+     tgt:function(s){return NP.monthly[s][10][5]}, gap:function(s){return NP.monthly[s][10][6]},
+     acv:function(s){return NP.monthly[s][10][7]}},
+    {name:"After Project Okt–Nov 2026", tot:function(s){return NP.summary[s][4]},
+     avg:function(s){return NP.summary[s][5]},
+     tgt:function(s){return NP.target[s][3]}, gap:function(s){return NP.target[s][4]},
+     acv:function(s){return NP.target[s][5]}},
+    {name:"YTD Jan–Nov 2026", tot:function(s){return NP.summary[s][6]},
+     avg:function(s){return NP.summary[s][6]/11},
+     tgt:function(s){return NP.target[s][6]}, gap:function(s){return NP.target[s][7]},
+     acv:function(s){return NP.target[s][8]}}
+  ];
+  var h='<table class="resp np"><thead><tr><th>Cakupan</th><th>Periode</th><th>Total Net Profit</th>'+
+    '<th>Rata-rata / bulan</th><th>Target</th><th>GAP (actual − target)</th><th>ACV</th></tr></thead><tbody>';
+  periods.forEach(function(per){
+    NP.order.forEach(function(s,i){
+      var tot=per.tot(s), gap=per.gap(s), acv=per.acv(s);
+      h+='<tr class="'+(s==="AREA PROJECT"?"np-area":"")+'">'+
+        '<td data-l="" style="text-align:left">'+esc(NP_LABEL[s])+'</td>'+
+        '<td data-l="Periode" style="text-align:left">'+esc(per.name)+'</td>'+
+        '<td data-l="Total Net Profit" class="'+clsSign(tot)+'">'+rpFull(tot)+'</td>'+
+        '<td data-l="Rata-rata / bulan" class="'+clsSign(per.avg(s))+'">'+rpFull(per.avg(s))+'</td>'+
+        '<td data-l="Target">'+rpFull(per.tgt(s))+'</td>'+
+        '<td data-l="GAP" class="'+clsSign(gap)+'">'+rpFull(gap)+'</td>'+
+        '<td data-l="ACV" class="'+clsSign(acv)+'">'+pctDash(acv)+'</td></tr>';
+    });
+  });
+  document.getElementById("np-summary").innerHTML=h+'</tbody></table>';
+}
+function renderNPChart(){
+  var W=760,H=360,pl=74,pr=14,pt=40,pb=34, iw=W-pl-pr, ih=H-pt-pb;
+  var all=[]; NP.order.forEach(function(s){ NP.monthly[s].forEach(function(r){all.push(r[1])}); });
+  var mx=Math.max.apply(null,all), mn=Math.min.apply(null,all);
+  var hi=Math.ceil(mx/200000000)*200000000, lo=Math.floor(mn/200000000)*200000000;
+  function X(i){ return pl+iw*i/10; } function Y(v){ return pt+ih-(v-lo)/(hi-lo)*ih; }
+  var colors={"SEPTIANI":"var(--teal)","OKI":"var(--amber)","ROGA":"var(--red)","AREA PROJECT":"var(--ink)"};
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik garis Net Profit Januari sampai November 2026 per AC dan Area Project">';
+  var bw=iw/10;
+  s+='<rect x="'+(pl-bw/2)+'" y="'+pt+'" width="'+(bw*9)+'" height="'+ih+'" fill="var(--zone-hist)"/>';
+  s+='<rect x="'+(pl+bw*8.5)+'" y="'+pt+'" width="'+(bw*2)+'" height="'+ih+'" fill="var(--zone-proj)"/>';
+  s+='<line x1="'+(pl+bw*8.5)+'" x2="'+(pl+bw*8.5)+'" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="var(--muted)" stroke-dasharray="4 3"/>';
+  s+='<text x="'+(pl+bw*4)+'" y="'+(pt-14)+'" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="var(--muted)">HISTORY · BEFORE</text>';
+  s+='<text x="'+(W-pr)+'" y="'+(pt-14)+'" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="end" fill="var(--amber)">PROJECT · AFTER</text>';
+  for(var g=lo; g<=hi; g+=200000000){
+    s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="'+(g===0?"var(--muted)":"var(--line)")+'"'+(g===0?' stroke-dasharray="5 3"':'')+'/>';
+    s+='<text x="'+(pl-8)+'" y="'+(Y(g)+4)+'" font-size="11" text-anchor="end" fill="var(--muted)">'+(g===0?"Rp0":(g<0?"-":"")+"Rp"+Math.abs(g/1000000).toLocaleString("id-ID")+" jt")+'</text>';
+  }
+  DATA.months.forEach(function(m,i){
+    s+='<text x="'+X(i)+'" y="'+(H-12)+'" font-size="12" text-anchor="middle" fill="var(--muted)">'+m+'</text>'; });
+  NP.order.forEach(function(k){
+    var pts=NP.monthly[k].map(function(r,i){return X(i)+","+Y(r[1])}).join(" ");
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k==="AREA PROJECT"?3.2:2.2)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    NP.monthly[k].forEach(function(r,i){
+      s+='<circle cx="'+X(i)+'" cy="'+Y(r[1])+'" r="'+(k==="AREA PROJECT"?3.6:2.8)+'" fill="'+colors[k]+'"><title>'+esc(NP_LABEL[k])+' · '+r[0]+' · Net Profit '+rpFull(r[1])+'</title></circle>'; });
+  });
+  s+='</svg>';
+  document.getElementById("np-chart").innerHTML=s;
+}
+function renderNPMonthly(){
+  document.getElementById("np-monthly-title").textContent =
+    "Pergerakan Net Profit per bulan — "+NP_LABEL[scope];
+  var h='<table class="resp np"><thead><tr><th>Bulan</th><th>Fase</th><th>Net Profit</th>'+
+    '<th>NP % Net Sales</th><th>Delta vs bulan lalu (Rp)</th><th>Delta %</th>'+
+    '<th>Target</th><th>GAP</th><th>ACV</th></tr></thead><tbody>';
+  NP.monthly[scope].forEach(function(r,i){
+    h+='<tr'+(i>=9?' class="after"':'')+'><td data-l="">'+esc(r[0])+'</td>'+
+      '<td data-l="Fase">'+(i<9?"History":"After Project")+'</td>'+
+      '<td data-l="Net Profit" class="'+clsSign(r[1])+'"><strong>'+rpFull(r[1])+'</strong></td>'+
+      '<td data-l="NP % Net Sales" class="'+clsSign(r[2])+'">'+pctDash(r[2])+'</td>'+
+      '<td data-l="Delta Rp" class="'+clsSign(r[3])+'">'+rpFull(r[3])+'</td>'+
+      '<td data-l="Delta %" class="'+clsSign(r[4])+'">'+pctDash(r[4])+'</td>'+
+      '<td data-l="Target">'+rpFull(r[5])+'</td>'+
+      '<td data-l="GAP" class="'+clsSign(r[6])+'">'+rpFull(r[6])+'</td>'+
+      '<td data-l="ACV" class="'+clsSign(r[7])+'">'+pctDash(r[7])+'</td></tr>';
+  });
+  document.getElementById("np-monthly").innerHTML=h+'</tbody></table>';
+}
+function renderNP(){ renderNPSummary(); renderNPChart(); renderNPMonthly(); }
+
+function render(){ renderKpis(); renderInsight(); renderNP(); renderChart(); renderFeeTable(); renderFokus(); }
 render(); renderBeforeAfter(); renderAll();
 </script>
 </body>

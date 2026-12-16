@@ -107,6 +107,9 @@ table.fokus td:first-child{white-space:normal;max-width:150px;line-height:1.35}
   padding:12px 16px;margin-top:14px;font-size:13.5px;line-height:1.65}
 .np-note p{margin:0 0 6px}.np-note p:last-child{margin-bottom:0}
 table.np{font-size:12.5px} table.np th,table.np td{padding:7px 6px}
+table.ikt{font-size:12px} table.ikt th,table.ikt td{padding:7px 6px}
+.ikt-h3{font-size:15px;margin:22px 0 4px}
+.acv-low{color:var(--amber);font-weight:700}
 tr.np-area td{font-weight:700;background:var(--teal-soft)}
 tr.np-period td{font-weight:700}
 .sw.line-sep{background:var(--teal)} .sw.line-oki{background:var(--amber)}
@@ -137,6 +140,7 @@ tr.np-period td{font-weight:700}
   <div class="chips">
     <span class="chip"><span class="dot dot-hist"></span>Jan–Sep 2026 · History (before project)</span>
     <span class="chip"><span class="dot dot-proj"></span>Okt–Nov 2026 · Project (after)</span>
+    <span class="chip"><span class="dot" style="background:var(--teal)"></span>IKT November 2026 · final MONTHLY (terpisah dari REG STORE)</span>
   </div>
 
   <div class="scopebar" id="scopebar" role="group" aria-label="Pilih cakupan"></div>
@@ -176,6 +180,186 @@ tr.np-period td{font-weight:700}
       <p>Delta % dan ACV bisa ekstrem bila pembandingnya positif tetapi kecil (mis. Area Okt delta +5.269,31%
       karena Sep hanya Rp3.262.727). <strong>Delta dan GAP rupiah adalah acuan utama</strong>, persen hanya pelengkap.</p>
     </div>
+  </section>
+
+  <section class="card" id="ikt-nov-section">
+    <h2>IKT November 2026 (final MONTHLY)<span class="badge" style="background:var(--teal-soft);color:var(--teal)">final IKT</span></h2>
+    <p class="sub">Report IKT Nasional periode 11-2026, format MONTHLY, proses 16-12-2026 09:14:18 ·
+    WZ01 789 toko, JHK 30 · scope project 45 toko (Septiani 15 · Oki 16 · Roga 14).
+    Bagian ini <strong>terpisah dari rekap REG STORE di atas</strong> — keduanya ditampilkan, tidak saling mengganti.
+    Feebase final tetap ETRANS November <strong>100,48%</strong> (actual Rp156.173.975); feebase IKT di bawah hanya pembanding.
+    Rupiah penuh; kosong &ldquo;-&rdquo;. Naik/positif <span class="pos"><strong>hijau</strong></span>,
+    turun/negatif <span class="neg"><strong>merah</strong></span>.</p>
+
+    <div class="insight" style="margin-top:14px">
+      <strong>Net Profit IKT November Area Project -Rp245.468.069</strong>, GAP -Rp181.578.821,49 dari target
+      -Rp63.889.247,51. Hanya Septiani yang actualnya masih positif (Rp25.499.489, ACV 29,0920%);
+      Oki -Rp177.885.914 dan Roga -Rp93.081.644. Semua cakupan turun vs Oktober sebasis IKT.
+      KET IKT <strong>OK hanya 1 dari 45 toko</strong> — W667 JL RELA (Roga); 44 toko lainnya NOK.
+    </div>
+
+    <div class="np-note">
+      <p><strong>Peringatan scope — selisih Roga/Area vs REG STORE bukan like-for-like murni:</strong>
+      IKT Roga 14 toko <strong>termasuk W101 HM JONI, tanpa W785</strong> dark store (W785 tidak ada barisnya
+      di IKT November, ditampilkan &ldquo;-&rdquo;, bukan nol). Rekap REG STORE Roga memakai
+      <strong>W785 tanpa W101</strong>. Septiani dan Oki scope-nya sama di kedua basis.
+      Jadi selisih IKT&minus;REG STORE untuk Roga dan Area mencampur beda basis <em>dan</em> beda toko.</p>
+      <p>History IKT terkunci deck Jan–Sep Rp849.230.532 <strong>tidak diubah</strong> oleh bagian ini.</p>
+    </div>
+
+    <h3 class="ikt-h3">Net Profit IKT November 2026 per AC dan per Area</h3>
+    <p class="sub">GAP = Actual &minus; Target. ACV file &ldquo;-&rdquo; bila target nol/negatif.
+    ACV Building Block ditampilkan terpisah: target dan actual sama-sama negatif dihitung Target &divide; Actual.</p>
+    <table class="resp ikt">
+      <thead><tr>
+        <th>Cakupan</th><th>Target NP</th><th>Actual NP</th><th>GAP (Actual &minus; Target)</th>
+        <th>ACV file</th><th>ACV Building Block</th><th>NP % Net Sales</th>
+        <th>Actual REG STORE</th><th>Selisih IKT &minus; REG STORE</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="">Septiani (15 toko)</td>
+          <td data-l="Target NP">Rp87.651.262</td>
+          <td data-l="Actual NP" class="pos"><strong>Rp25.499.489</strong></td>
+          <td data-l="GAP" class="neg">-Rp62.151.773</td>
+          <td data-l="ACV file" class="acv-low">29,0920%</td>
+          <td data-l="ACV Building Block" class="acv-low">29,0920%</td>
+          <td data-l="NP % Net Sales" class="pos">0,4957%</td>
+          <td data-l="Actual REG STORE">Rp83.155.423</td>
+          <td data-l="Selisih IKT − REG STORE" class="neg">-Rp57.655.934</td>
+        </tr>
+        <tr>
+          <td data-l="">Oki (16 toko)</td>
+          <td data-l="Target NP">-Rp97.570.379,42</td>
+          <td data-l="Actual NP" class="neg"><strong>-Rp177.885.914</strong></td>
+          <td data-l="GAP" class="neg">-Rp80.315.534,58</td>
+          <td data-l="ACV file">-</td>
+          <td data-l="ACV Building Block" class="acv-low">54,8500%</td>
+          <td data-l="NP % Net Sales" class="neg">-4,0475%</td>
+          <td data-l="Actual REG STORE">-Rp136.365.299</td>
+          <td data-l="Selisih IKT − REG STORE" class="neg">-Rp41.520.615</td>
+        </tr>
+        <tr>
+          <td data-l="">Roga (14 toko, termasuk W101)</td>
+          <td data-l="Target NP">-Rp53.970.130,09</td>
+          <td data-l="Actual NP" class="neg"><strong>-Rp93.081.644</strong></td>
+          <td data-l="GAP" class="neg">-Rp39.111.513,91</td>
+          <td data-l="ACV file">-</td>
+          <td data-l="ACV Building Block" class="acv-low">57,9815%</td>
+          <td data-l="NP % Net Sales" class="neg">-2,4866%</td>
+          <td data-l="Actual REG STORE">-Rp65.730.192</td>
+          <td data-l="Selisih IKT − REG STORE" class="neg">-Rp27.351.452</td>
+        </tr>
+        <tr class="np-area">
+          <td data-l="">Area Project (45 toko)</td>
+          <td data-l="Target NP">-Rp63.889.247,51</td>
+          <td data-l="Actual NP" class="neg"><strong>-Rp245.468.069</strong></td>
+          <td data-l="GAP" class="neg">-Rp181.578.821,49</td>
+          <td data-l="ACV file">-</td>
+          <td data-l="ACV Building Block" class="acv-low">26,0275%</td>
+          <td data-l="NP % Net Sales" class="neg">-1,8481%</td>
+          <td data-l="Actual REG STORE">-Rp118.940.068</td>
+          <td data-l="Selisih IKT − REG STORE" class="neg">-Rp126.528.001</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="ikt-h3">Pergerakan Net Profit Oktober &rarr; November 2026 — IKT sebasis</h3>
+    <p class="sub">Scope IKT yang sama di kedua bulan. Oktober 31 hari, November 30 hari — delta rupiah belum dinormalkan per hari.
+    Delta % &ldquo;-&rdquo; bila Net Profit Oktober nol/negatif.</p>
+    <table class="resp ikt">
+      <thead><tr>
+        <th>Cakupan</th><th>Oktober IKT</th><th>November IKT</th>
+        <th>Delta Nov &minus; Okt (Rp)</th><th>Delta %</th><th>Total Okt–Nov</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="">Septiani (15 toko)</td>
+          <td data-l="Oktober IKT" class="pos">Rp151.899.874</td>
+          <td data-l="November IKT" class="pos"><strong>Rp25.499.489</strong></td>
+          <td data-l="Delta Rp" class="neg">-Rp126.400.385</td>
+          <td data-l="Delta %" class="neg">-83,21%</td>
+          <td data-l="Total Okt–Nov" class="pos">Rp177.399.363</td>
+        </tr>
+        <tr>
+          <td data-l="">Oki (16 toko)</td>
+          <td data-l="Oktober IKT" class="neg">-Rp46.643.571</td>
+          <td data-l="November IKT" class="neg"><strong>-Rp177.885.914</strong></td>
+          <td data-l="Delta Rp" class="neg">-Rp131.242.343</td>
+          <td data-l="Delta %">-</td>
+          <td data-l="Total Okt–Nov" class="neg">-Rp224.529.485</td>
+        </tr>
+        <tr>
+          <td data-l="">Roga (14 toko, termasuk W101)</td>
+          <td data-l="Oktober IKT" class="neg">-Rp11.669.657</td>
+          <td data-l="November IKT" class="neg"><strong>-Rp93.081.644</strong></td>
+          <td data-l="Delta Rp" class="neg">-Rp81.411.987</td>
+          <td data-l="Delta %">-</td>
+          <td data-l="Total Okt–Nov" class="neg">-Rp104.751.301</td>
+        </tr>
+        <tr class="np-area">
+          <td data-l="">Area Project (45 toko)</td>
+          <td data-l="Oktober IKT" class="pos">Rp93.586.646</td>
+          <td data-l="November IKT" class="neg"><strong>-Rp245.468.069</strong></td>
+          <td data-l="Delta Rp" class="neg">-Rp339.054.715</td>
+          <td data-l="Delta %" class="neg">-362,29%</td>
+          <td data-l="Total Okt–Nov" class="neg">-Rp151.881.423</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="ikt-h3">Pendukung November 2026 — Net Sales, Gross Margin, feebase pembanding (actual IKT)</h3>
+    <p class="sub">Delta vs Oktober IKT sebasis (31 vs 30 hari). Feebase IKT hanya pembanding —
+    acuan final tetap ETRANS November Rp156.173.975, ACV 100,48% (feebase IKT Area Rp147.055.440,
+    yaitu -Rp9.118.535 dari ETRANS final).</p>
+    <table class="resp ikt">
+      <thead><tr>
+        <th>Cakupan</th><th>Net Sales actual</th><th>&Delta; Net Sales vs Okt</th>
+        <th>GM actual</th><th>GM %</th><th>&Delta; GM vs Okt</th>
+        <th>Feebase IKT (pembanding)</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="">Septiani (15 toko)</td>
+          <td data-l="Net Sales actual">Rp5.144.189.231,19</td>
+          <td data-l="Δ Net Sales vs Okt" class="neg">-Rp373.668.479,81 (-6,77%)</td>
+          <td data-l="GM actual">Rp979.011.747,99</td>
+          <td data-l="GM %">19,0314%</td>
+          <td data-l="Δ GM vs Okt" class="neg">-Rp63.065.967,01 (-6,05%)</td>
+          <td data-l="Feebase IKT (pembanding)">Rp55.055.386</td>
+        </tr>
+        <tr>
+          <td data-l="">Oki (16 toko)</td>
+          <td data-l="Net Sales actual">Rp4.394.943.509,05</td>
+          <td data-l="Δ Net Sales vs Okt" class="neg">-Rp393.310.672,95 (-8,21%)</td>
+          <td data-l="GM actual">Rp885.171.770,59</td>
+          <td data-l="GM %">20,1407%</td>
+          <td data-l="Δ GM vs Okt" class="neg">-Rp76.496.019,41 (-7,95%)</td>
+          <td data-l="Feebase IKT (pembanding)">Rp45.240.641</td>
+        </tr>
+        <tr>
+          <td data-l="">Roga (14 toko, termasuk W101)</td>
+          <td data-l="Net Sales actual">Rp3.743.300.119,17</td>
+          <td data-l="Δ Net Sales vs Okt" class="neg">-Rp379.347.783,83 (-9,20%)</td>
+          <td data-l="GM actual">Rp771.820.395,55</td>
+          <td data-l="GM %">20,6187%</td>
+          <td data-l="Δ GM vs Okt" class="neg">-Rp80.639.850,45 (-9,46%)</td>
+          <td data-l="Feebase IKT (pembanding)">Rp46.759.413</td>
+        </tr>
+        <tr class="np-area">
+          <td data-l="">Area Project (45 toko)</td>
+          <td data-l="Net Sales actual">Rp13.282.432.859,41</td>
+          <td data-l="Δ Net Sales vs Okt" class="neg">-Rp1.146.326.936,59 (-7,94%)</td>
+          <td data-l="GM actual">Rp2.636.003.914,13</td>
+          <td data-l="GM %">19,8458%</td>
+          <td data-l="Δ GM vs Okt" class="neg">-Rp220.201.836,87 (-7,71%)</td>
+          <td data-l="Feebase IKT (pembanding)">Rp147.055.440</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:12px">Sumber bagian ini: Data-Dashboard-Monitoring-OPEX-NetProfit-2026.xlsx
+    sheet IKT_Nov_Rekap dan IKT_Nov_Toko (Report IKT Nasional 11-2026 MONTHLY, proses 16-12-2026 09:14:18).
+    Oktober IKT sebasis dari deret IKT project yang sama (scope Septiani 15 · Oki 16 · Roga 14 termasuk W101).</p>
   </section>
 
   <section class="card">
@@ -247,7 +431,8 @@ tr.np-period td{font-weight:700}
       <li>W785 toko dark store tidak mempunyai data feebase — di ETRANS Okt–Nov hanya tercatat KLAIM OPERASIONAL SAPA (plus REFUND ALFAGIFT di Okt) dengan FEE PERUSAHAAN Rp0, jadi W785 tidak menyumbang feebase area Roga.</li>
       <li>Total fee per produk Jan–Sep basis FBI tidak sama persis dengan actual feebase IKT; Okt–Nov totalnya sama dengan actual ETRANS final.</li>
       <li>DANA CASH OUT tidak masuk 5 produk fokus (daftar simulasi BM).</li>
-      <li>Data pendukung: Data-Dashboard-Monitoring-OPEX-NetProfit-2026.xlsx (sheet NP_Feebase_Bulanan, NP_Produk_Fokus, NP_Semua_Produk).</li>
+      <li>IKT November 2026 (final MONTHLY, proses 16-12-2026 09:14:18) ditampilkan terpisah dari REG STORE; scope IKT Roga termasuk W101 tanpa W785, jadi selisih Roga/Area vs REG STORE bukan like-for-like murni. Feebase IKT Area Rp147.055.440 hanya pembanding — final tetap ETRANS Nov 100,48%.</li>
+      <li>Data pendukung: Data-Dashboard-Monitoring-OPEX-NetProfit-2026.xlsx (sheet NP_Feebase_Bulanan, NP_Produk_Fokus, NP_Semua_Produk, IKT_Nov_Rekap, IKT_Nov_Toko).</li>
     </ul>
   </section>
 </main>
